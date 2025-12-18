@@ -1,0 +1,27 @@
+[project]
+name = "mcp-agent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.22.0",
+    "openai>=2.8.1",
+    "yaml"
+]
+
+[project.scripts]
+mcp-agent = "execute.test:cli_main"
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["mcp_client*", "execute*", "mcp_server*"]  # Only include mcp_client package
+#exclude = ["mcp_server*"]  # Explicitly exclude mcp_server
+
+[tool.uv.workspace]
+members = [
+    "mcp_agent",
+]
